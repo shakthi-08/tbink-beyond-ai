@@ -1,14 +1,12 @@
-from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from backend.app.security.permissions import AuthorityContext, Capability
+from backend.app.security.risk import RiskLevel
 
-class RiskLevel(StrEnum):
-    LOW = "LOW"
-    MEDIUM = "MEDIUM"
-    HIGH = "HIGH"
-    CRITICAL = "CRITICAL"
+
+from enum import StrEnum
 
 
 class SecurityDecision(StrEnum):
@@ -24,7 +22,7 @@ class ActionProposal(BaseModel):
     action_name: str = Field(min_length=1)
     risk_level: RiskLevel
     target: str = Field(min_length=1)
-    requested_capability: str = Field(min_length=1)
+    requested_capability: Capability
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -34,3 +32,10 @@ class SecurityEvaluation(BaseModel):
     decision: SecurityDecision
     reason: str
     risk_level: RiskLevel
+
+
+class SecurityEvaluationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    action: ActionProposal
+    authority: AuthorityContext
