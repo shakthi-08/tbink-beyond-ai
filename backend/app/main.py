@@ -5,6 +5,7 @@ from backend.app.api.routes.intents import router as intents_router
 from backend.app.api.routes.audit import router as audit_router
 from backend.app.api.routes.orchestration import router as orchestration_router
 from backend.app.api.routes.security import router as security_router
+from backend.app.api.routes.skills import router as skills_router
 from backend.app.api.routes.verification import router as verification_router
 from backend.app.config.settings import get_settings
 
@@ -26,6 +27,7 @@ app.include_router(intents_router)
 app.include_router(orchestration_router)
 app.include_router(verification_router)
 app.include_router(audit_router)
+app.include_router(skills_router)
 
 
 @app.get("/health")
