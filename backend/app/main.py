@@ -2,8 +2,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.api.routes.intents import router as intents_router
+from backend.app.api.routes.audit import router as audit_router
 from backend.app.api.routes.orchestration import router as orchestration_router
 from backend.app.api.routes.security import router as security_router
+from backend.app.api.routes.verification import router as verification_router
 from backend.app.config.settings import get_settings
 
 
@@ -22,6 +24,8 @@ app.add_middleware(
 app.include_router(security_router)
 app.include_router(intents_router)
 app.include_router(orchestration_router)
+app.include_router(verification_router)
+app.include_router(audit_router)
 
 
 @app.get("/health")

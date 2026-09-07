@@ -13,4 +13,9 @@ orchestrator = Orchestrator()
 
 @router.post("/orchestrate", response_model=OrchestrationResult)
 def orchestrate(request: OrchestrationRequest) -> OrchestrationResult:
-    return orchestrator.orchestrate(request.input, request.authority_context)
+    return orchestrator.orchestrate(
+        request.input,
+        request.authority_context,
+        request.expected_outcome,
+        request.observed_outcome,
+    )
