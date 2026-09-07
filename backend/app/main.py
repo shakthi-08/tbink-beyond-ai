@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.api.routes.intents import router as intents_router
 from backend.app.api.routes.audit import router as audit_router
+from backend.app.api.routes.execution import router as execution_router
 from backend.app.api.routes.orchestration import router as orchestration_router
 from backend.app.api.routes.security import router as security_router
 from backend.app.api.routes.skills import router as skills_router
@@ -27,6 +28,7 @@ app.include_router(intents_router)
 app.include_router(orchestration_router)
 app.include_router(verification_router)
 app.include_router(audit_router)
+app.include_router(execution_router)
 app.include_router(skills_router)
 
 

@@ -53,6 +53,16 @@ class SkillRegistry:
     def list_tools(self) -> tuple[ToolDefinition, ...]:
         return tuple(self._tools.values())
 
+    def find_tool(self, capability: Capability, target: str) -> ToolDefinition | None:
+        return next(
+            (
+                tool
+                for tool in self._tools.values()
+                if tool.capability is capability and tool.target == target
+            ),
+            None,
+        )
+
     def _require_skill(self, skill_id: str) -> SkillDefinition:
         skill = self.get_skill(skill_id)
         if skill is None:
@@ -101,6 +111,45 @@ def create_default_registry() -> SkillRegistry:
             ),
         ]
     )
+    for tool in (
+        ToolDefinition(
+            tool_id="weather-reader-demo",
+            name="Weather Reader Demo",
+            description="Deterministic local weather demonstration metadata.",
+            version="1.0.0",
+            skill_id="weather-reader",
+            capability=Capability.READ,
+            target="weather",
+        ),
+        ToolDefinition(
+            tool_id="calendar-reader-demo",
+            name="Calendar Reader Demo",
+            description="Deterministic local calendar demonstration metadata.",
+            version="1.0.0",
+            skill_id="calendar-reader",
+            capability=Capability.READ,
+            target="calendar",
+        ),
+        ToolDefinition(
+            tool_id="workspace-file-creator-demo",
+            name="Workspace File Creator Demo",
+            description="Deterministic simulated workspace creation metadata.",
+            version="1.0.0",
+            skill_id="workspace-file-creator",
+            capability=Capability.CREATE,
+            target="workspace",
+        ),
+        ToolDefinition(
+            tool_id="messaging-demo",
+            name="Messaging Demo",
+            description="Deterministic simulated messaging metadata.",
+            version="1.0.0",
+            skill_id="messaging",
+            capability=Capability.SEND,
+            target="messaging",
+        ),
+    ):
+        registry.register_tool(tool)
     return registry
 
 

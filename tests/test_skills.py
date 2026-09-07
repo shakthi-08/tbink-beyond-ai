@@ -179,5 +179,11 @@ def test_discovery_api_exposes_builtins_and_is_read_only() -> None:
         "messaging",
     }
     assert weather.status_code == 200
-    assert tools.status_code == 200 and tools.json() == []
+    assert tools.status_code == 200
+    assert {item["tool_id"] for item in tools.json()} == {
+        "weather-reader-demo",
+        "calendar-reader-demo",
+        "workspace-file-creator-demo",
+        "messaging-demo",
+    }
     assert client.post("/skills", json=skill().model_dump(mode="json")).status_code == 405

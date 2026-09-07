@@ -5,6 +5,7 @@ from uuid import UUID, uuid4
 from backend.app.audit.models import AuditRecord, AuditedAction
 from backend.app.intelligence.models import Intent
 from backend.app.security.models import ActionProposal, SecurityEvaluation
+from backend.app.execution.models import ExecutionResult
 from backend.app.verification.models import VerificationRecord
 
 
@@ -27,6 +28,7 @@ class AuditService:
         proposal: ActionProposal,
         evaluation: SecurityEvaluation,
         verification: VerificationRecord,
+        execution: ExecutionResult | None = None,
         plan_id: UUID | None = None,
         orchestration_id: UUID | None = None,
     ) -> AuditRecord:
@@ -42,6 +44,9 @@ class AuditService:
             ),
             security_decision=evaluation.decision,
             verification_result=verification.status,
+            execution_status=execution.status if execution else None,
+            execution_id=execution.execution_id if execution else None,
+            tool_id=execution.tool_id if execution else None,
             explanation=evaluation.reason,
             plan_id=plan_id,
             orchestration_id=orchestration_id,

@@ -7,6 +7,7 @@ from backend.app.security.models import SecurityDecision
 from backend.app.security.permissions import Capability
 from backend.app.security.risk import RiskLevel
 from backend.app.verification.models import VerificationResult
+from backend.app.execution.models import ExecutionStatus
 
 
 class AuditedAction(BaseModel):
@@ -27,6 +28,9 @@ class AuditRecord(BaseModel):
     action: AuditedAction
     security_decision: SecurityDecision
     verification_result: VerificationResult
+    execution_status: ExecutionStatus | None = None
+    execution_id: UUID | None = None
+    tool_id: str | None = None
     explanation: str
     plan_id: UUID | None = None
     orchestration_id: UUID | None = None
